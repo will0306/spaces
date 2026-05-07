@@ -13,6 +13,7 @@ Check out the configuration reference at https://huggingface.co/docs/hub/spaces-
 Secrets：   
 HF_DATASET:Hugging Face dataset 仓库名    
 HF_TOKEN:Hugging Face Token   
+TELEGRAM_BASE_URL: Telegram API 基础地址，用于自定义 Telegram 服务器地址   
 
 ## 关于备份可以让AI建立定时任务执行以下代码
 ```

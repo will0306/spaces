@@ -21,6 +21,13 @@ hermes-web-ui stop >/dev/null 2>&1 || true
 pkill -f "/usr/local/bin/hermes-web-ui start" >/dev/null 2>&1 || true
 pkill -f "/usr/local/lib/node_modules/hermes-web-ui/dist/server/index.js" >/dev/null 2>&1 || true
 
+echo -e "======================替换tg服务器========================\n"
+if [ -n "$TELEGRAM_BASE_URL" ]; then
+  cp  /usr/local/lib/python3.11/site-packages/gateway/platforms/telegram.py /tmp/ && sed -i '/custom_base_url = self.config.extra.get("base_url")/a\
+            if not custom_base_url:\
+                custom_base_url = "'"$TELEGRAM_BASE_URL"'"
+' /usr/local/lib/python3.11/site-packages/gateway/platforms/telegram.py && echo "$TELEGRAM_BASE_URL"
+fi
 
 
 echo -e "======================启动nginx========================\n"

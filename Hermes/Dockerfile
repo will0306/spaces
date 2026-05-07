@@ -7,7 +7,7 @@ RUN apt-get update && apt-get install -y \
 
 #RUN curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash
 RUN pip install --no-cache-dir git+https://github.com/NousResearch/hermes-agent.git
-RUN pip3 install --no-cache-dir huggingface_hub --break-system-packages
+RUN pip3 install --no-cache-dir huggingface_hub python-telegram-bot --break-system-packages
 
 COPY entrypoint.sh /entrypoint.sh
 COPY nginx.conf /etc/nginx/nginx.conf
